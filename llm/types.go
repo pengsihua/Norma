@@ -17,6 +17,10 @@ const (
 	RoleAssistant Role = "assistant"
 )
 
+type ChatTemplateKwargs struct {
+	EnableThinking *bool `json:"enable_thinking,omitempty"`
+}
+
 // BlockType enumerates the kinds of content a message block may carry.
 type BlockType string
 
@@ -187,5 +191,6 @@ type CompletionRequest struct {
 	// mode. Compaction's summary call sets "disabled" so the summarizer never
 	// spends tokens on reasoning and never replays thinking blocks (which
 	// Anthropic rejects when thinking is off).
-	Thinking string
+	Thinking           string
+	ChatTemplateKwargs *ChatTemplateKwargs
 }
