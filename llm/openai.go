@@ -410,6 +410,12 @@ func (p *openaiProvider) Stream(ctx context.Context, req CompletionRequest) iter
 // is surfaced as an error rather than an empty completion.
 func (p *openaiProvider) Complete(ctx context.Context, req CompletionRequest) (Message, string, Usage, error) {
 	body, err := p.buildBody(req, false)
+	reqJSON, err_ := json.MarshalIndent(body, "", "  ")
+	if err_ != nil {
+	    fmt.Printf("[openai_body] marshal compress req: %v", err_)
+	} else {
+	    fmt.Printf("[openai_body] compress req:\n%s\n", reqJSON)
+	}
 	if err != nil {
 		return Message{}, "", Usage{}, err
 	}
